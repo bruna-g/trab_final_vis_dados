@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Uma história contada por dados</title>
+</head>
+
+<body>
+
+    <header class="intro">
+        <h1>Uma história escondida nos dados</h1>
+        <p>
+            Os números revelam padrões que nem sempre percebemos.
+            Role a página e descubra o que eles têm a contar.
+        </p>
+        <div class="scroll-hint">
+            ↓ Continue rolando para explorar
+        </div>
+    </header>
+
+    <main class="story">
+
+       <div class="chapters">
+            <section class="chapter active"
+                data-chart="brasilEvasao_lineView"
+                data-title="O ponto de partida"
+                data-description="Descrição do primeiro gráfico.">
+                <span class="number">CAPÍTULO 01</span>
+                <h2>Tudo começa com uma pergunta.</h2>
+                <p>
+                    Antes de interpretar os números, precisamos entender
+                    o contexto. O que os dados revelam sobre a realidade
+                    que estamos investigando?
+                </p>
+            </section>
+
+            <section class="chapter"
+                data-chart="grafico2"
+                data-title="Uma mudança no cenário"
+                data-description="Descrição do segundo gráfico.">
+                <span class="number">CAPÍTULO 02</span>
+                <h2>Então, algo começa a mudar.</h2>
+                <p>
+                    Ao longo do tempo, os indicadores podem apresentar
+                    mudanças importantes. Comparar períodos ajuda a
+                    identificar tendências.
+                </p>
+            </section>
+
+            <section class="chapter"
+                data-chart="grafico3"
+                data-title="Uma nova perspectiva"
+                data-description="Descrição do terceiro gráfico.">
+                <span class="number">CAPÍTULO 03</span>
+                <h2>Mas a história não termina aqui.</h2>
+                <p>
+                    Uma análise mais profunda pode revelar diferenças
+                    entre regiões, grupos ou períodos.
+                </p>
+            </section>
+        </div>
+
+        <aside class="visual">
+            <div class="visual-card">
+                <h3 id="visual-title">O ponto de partida</h3>
+                <div id="grafico-evasao">
+                    <div class="observable-chart active"
+                        data-cell="brasilEvasao_lineView">
+                    </div>
+                    <div class="observable-chart"
+                        data-cell="grafico2">
+                    </div>
+                    <div class="observable-chart"
+                        data-cell="grafico3">
+                    </div>
+                </div>
+                <p class="caption" id="visual-description">
+                    Descrição do primeiro gráfico.
+                </p>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <h2>O que os dados nos ensinam?</h2>
+
+        <p>
+            Toda boa visualização começa com uma pergunta
+            e termina com uma nova perspectiva.
+        </p>
+    </footer>
+
+    <script type="module">
+        import { Runtime, Inspector } from
+            "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+
+        import define from
+            "https://api.observablehq.com/@bruna-gomes-carneiro/graficos-indicadores-educacao-superior-brasileira.js?v=4";
+
+        // Capítulos da história
+        const chapters = document.querySelectorAll(".chapter");
+
+        // Elementos que exibem o título e a descrição
+        const visualTitle = document.getElementById("visual-title");
+        const visualDescription =
+            document.getElementById("visual-description");
+
+        // Espaços reservados para os gráficos
+        const chartContainers = {};
+
+        document.querySelectorAll(".observable-chart").forEach(container => {
+            chartContainers[container.dataset.cell] = container;
+        });
+
+        // Integração com o Observable
+        const runtime = new Runtime();
+
+        runtime.module(define, name => {
+            if (chartContainers[name]) {
+                return new Inspector(chartContainers[name]);
+            }
+        });
+
+        // Atualização dos gráficos durante a rolagem
+        function activateChapter(chapter) {
+            // Atualiza o capítulo ativo
+            chapters.forEach(item => {
+                item.classList.toggle("active", item === chapter);
+            });
+
+            // Atualiza título e descrição
+            visualTitle.textContent = chapter.dataset.title;
+            visualDescription.textContent = chapter.dataset.description;
+
+            // Mostra o gráfico associado ao capítulo
+            const selectedChart = chapter.dataset.chart;
+
+            Object.entries(chartContainers).forEach(([name, container]) => {
+                container.classList.toggle("active", name === selectedChart);
+            });
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            // Considera primeiro o capítulo mais visível
+            const visibleChapters = entries
+                .filter(entry => entry.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+            if (visibleChapters.length > 0) {
+                activateChapter(visibleChapters[0].target);
+            }
+        }, {
+            threshold: [0.25, 0.55, 0.75]
+        });
+
+        chapters.forEach(chapter => observer.observe(chapter));
+
+        // Inicializa com o primeiro capítulo
+        if (chapters.length > 0) {
+            activateChapter(chapters[0]);
+        }
+
+       
+    </script>
+
+</body>
+</html>

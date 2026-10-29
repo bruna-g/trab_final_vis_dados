@@ -1,0 +1,305 @@
+/* ==========================
+   CONFIGURAÇÕES GERAIS
+   ========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #f7f8fa;
+    --branco: #ffffff;
+    --texto: #202b3c;
+    --texto-secundario: #687589;
+    --azul: #3659a2;
+    --azul-claro: #eaf0fc;
+    --borda: #e4e8ef;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.8;
+}
+
+/* ==========================
+   CABEÇALHO
+   ========================== */
+
+.cabecalho {
+    padding: 65px 8%;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.etiqueta {
+    color: var(--azul);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.cabecalho h1 {
+    max-width: 800px;
+    margin: 16px 0;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.cabecalho p {
+    max-width: 650px;
+    color: var(--texto-secundario);
+    font-size: 1.1rem;
+}
+
+/* ==========================
+   LAYOUT PRINCIPAL
+   ========================== */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 6%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 6%;
+    align-items: start;
+}
+
+/* ==========================
+   NARRATIVA — LADO ESQUERDO
+   ========================== */
+
+.narrativa {
+    min-width: 0;
+}
+
+.capitulo {
+    min-height: 100vh;
+    padding: 100px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+    scroll-margin-top: 30px;
+}
+
+.capitulo.ativo {
+    opacity: 1;
+}
+
+.numero {
+    margin-bottom: 20px;
+    color: var(--azul);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.capitulo h2 {
+    max-width: 520px;
+    margin: 0 0 25px;
+    font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.capitulo p {
+    max-width: 520px;
+    margin: 0 0 18px;
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+}
+
+/* ==========================
+   PAINEL FIXO — LADO DIREITO
+   ========================== */
+
+.painel-visualizacao {
+    position: sticky;
+    top: 24px;
+
+    min-width: 0;
+    height: calc(100vh - 48px);
+    margin: 24px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 40px rgba(30, 50, 80, 0.06);
+    overflow: hidden;
+}
+
+/* Cabeçalho do painel */
+
+.painel-visualizacao {
+    position: sticky;
+    top: 24px;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    align-self: start;
+    display: block;
+    overflow: visible;
+}  
+
+.indicador {
+    color: #27845c;
+    font-size: 0.68rem;
+    letter-spacing: 0;
+}
+
+/* Área dos gráficos */
+
+.graficos {
+    display: block;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 15px;
+}
+
+.grafico {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.grafico svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.grafico.ativo {
+    display: block;
+}
+
+.legenda-painel {
+    margin: 16px 0 0;
+    padding-top: 15px;
+    border-top: 1px solid var(--borda);
+
+    color: var(--texto-secundario);
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+/* ==========================
+   ANIMAÇÃO DOS GRÁFICOS
+   ========================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   TELAS MENORES
+   ========================== */
+
+@media (max-width: 800px) {
+    .cabecalho {
+        padding: 45px 24px;
+    }
+
+    .story-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0 22px;
+    }
+
+    
+    .painel-visualizacao {
+        position: sticky;
+        top: 24px;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        align-self: start;
+        display: block;
+        overflow: visible;
+    }   
+
+
+    .painel-cabecalho {
+        padding-bottom: 10px;
+    }
+
+
+    .graficos {
+        display: block;
+        height: auto !important;
+        min-height: 0 !important;
+        padding-top: 15px;
+    }
+
+    .grafico {
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .grafico svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .grafico.ativo {
+        display: block;
+    }
+
+
+    .legenda-painel {
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+
+    .capitulo {
+        min-height: 80vh;
+        padding: 70px 0;
+    }
+
+    .capitulo h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
