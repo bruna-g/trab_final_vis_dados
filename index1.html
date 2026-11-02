@@ -12,8 +12,8 @@
 
     <header class="cabecalho">
         <span class="etiqueta">STORYTELLING DE DADOS</span>
-        <h1>Os caminhos da educação superior brasileira</h1>
-        <p>Uma análise dos indicadores da educação superior ao longo dos anos.</p>
+        <h1>Trajetórias da educação superior no Brasil</h1>
+        <p id="subcabecalho">Uma análise dos indicadores da educação superior ao longo dos anos.</p>
     </header>
 
     <div class="story-layout">
@@ -22,7 +22,7 @@
         <main class="narrativa">
 
             <section class="capitulo ativo"
-                     data-chart="brasilEvasao_lineView">
+                     data-chart="brasilGeral_lineView">
 
                 <span class="numero">01 — EVASÃO</span>
 
@@ -78,7 +78,7 @@
             <div class="graficos">
 
                 <div class="grafico ativo"
-                     id="brasilEvasao_lineView">
+                     id="brasilGeral_lineView">
                     Carregando gráfico de evasão...
                 </div>
 
@@ -106,9 +106,9 @@
 
         // Carrega os gráficos do Observable
         new Runtime().module(define, name => {
-            if (name === "brasilEvasao_lineView") {
+            if (name === "brasilGeral_lineView") {
                 return new Inspector(
-                    document.querySelector("#brasilEvasao_lineView")
+                    document.querySelector("#brasilGeral_lineView")
                 );
             }
 
