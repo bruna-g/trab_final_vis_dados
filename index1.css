@@ -8,12 +8,17 @@
 
 :root {
     --fundo: #f7f8fa;
-    --branco: #ffffff;
+    --bg_cabecalho: #00078C;
+    --bg_painel: #fff;
     --texto: #202b3c;
-    --texto-secundario: #687589;
-    --azul: #3659a2;
+    --texto_cabecalho:#fff;
+    --texto_subcabecalho: #FFF580;
+    --texto_body: #fff;
+    --texto-secundario: #202b3c;
+    --azul: #999EFF;
     --azul-claro: #eaf0fc;
     --borda: #e4e8ef;
+    --altura-painel: clamp(480px, calc(100vh - 80px), 640px);
 }
 
 html {
@@ -34,8 +39,9 @@ body {
 
 .cabecalho {
     padding: 65px 8%;
-    background: var(--branco);
+    background: var(--bg_cabecalho);
     border-bottom: 1px solid var(--borda);
+    color: var(--texto_cabecalho)
 }
 
 .etiqueta {
@@ -46,11 +52,18 @@ body {
 }
 
 .cabecalho h1 {
-    max-width: 800px;
+    /* max-width: 800px; */
     margin: 16px 0;
     font-size: clamp(2.2rem, 4vw, 3.5rem);
     line-height: 1.15;
     letter-spacing: -1.5px;
+    text-align: center;
+}
+
+#subcabecalho {
+    color: var(--texto_subcabecalho);
+    max-width: 650px;
+    font-size: 1.2rem;
 }
 
 .cabecalho p {
@@ -123,41 +136,31 @@ body {
 /* ==========================
    PAINEL FIXO — LADO DIREITO
    ========================== */
-
+    
 .painel-visualizacao {
     position: sticky;
-    top: 24px;
+    top: max(20px, calc((120vh - var(--altura-painel)) / 2));
+
+    height: var(--altura-painel);
 
     min-width: 0;
-    height: calc(100vh - 48px);
+    height: auto;
     margin: 24px 0;
 
     display: flex;
+    align-items: center;
     flex-direction: column;
 
     padding: 24px;
-    background: var(--branco);
+    background: var(--bg_painel);
     border: 1px solid var(--borda);
     border-radius: 18px;
 
     box-shadow: 0 10px 40px rgba(30, 50, 80, 0.06);
-    overflow: hidden;
+    overflow: auto;
 }
 
 /* Cabeçalho do painel */
-
-.painel-visualizacao {
-    position: sticky;
-    top: 24px;
-
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-
-    align-self: start;
-    display: block;
-    overflow: visible;
-}  
 
 .indicador {
     color: #27845c;
@@ -168,27 +171,37 @@ body {
 /* Área dos gráficos */
 
 .graficos {
-    display: block;
-    height: auto !important;
-    min-height: 0 !important;
+    position: relative;
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
     padding-top: 15px;
+    flex-shrink: 0;
 }
 
 .grafico {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.grafico.ativo {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+}
+
+.grafico > * {          /* o elemento que o Vega-Lite cria */
     width: 100%;
-    height: auto !important;
-    min-height: 0 !important;
+    height: 100%;
 }
 
 .grafico svg {
     display: block;
-    width: 100%;
-    height: auto;
 }
 
-.grafico.ativo {
-    display: block;
-}
 
 .legenda-painel {
     margin: 16px 0 0;
@@ -253,26 +266,8 @@ body {
 
 
     .graficos {
-        display: block;
-        height: auto !important;
-        min-height: 0 !important;
-        padding-top: 15px;
-    }
-
-    .grafico {
-        width: 100%;
-        height: auto !important;
-        min-height: 0 !important;
-    }
-
-    .grafico svg {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .grafico.ativo {
-        display: block;
+        height: 260px !important;
+        min-height: 260 !important;
     }
 
 
