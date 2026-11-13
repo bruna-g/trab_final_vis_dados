@@ -8,7 +8,7 @@
 
 :root {
     --fundo: #f7f8fa;
-    --bg_cabecalho: #00078C;
+    --bg_cabecalho: #00255c;
     --bg_painel: #fff;
     --texto: #202b3c;
     --texto_cabecalho:#fff;
@@ -29,7 +29,7 @@ body {
     margin: 0;
     background: var(--fundo);
     color: var(--texto);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-family: "Xmind", "Segoe UI", Arial, sans-serif;
     line-height: 1.8;
 }
 
@@ -38,10 +38,16 @@ body {
    ========================== */
 
 .cabecalho {
-    padding: 65px 8%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
     background: var(--bg_cabecalho);
-    border-bottom: 1px solid var(--borda);
-    color: var(--texto_cabecalho)
+    color: var(--texto_cabecalho);
+
 }
 
 .etiqueta {
@@ -57,20 +63,34 @@ body {
     font-size: clamp(2.2rem, 4vw, 3.5rem);
     line-height: 1.15;
     letter-spacing: -1.5px;
-    text-align: center;
 }
 
 #subcabecalho {
     color: var(--texto_subcabecalho);
     max-width: 650px;
     font-size: 1.2rem;
+    text-align: center;
 }
 
-.cabecalho p {
+.explicacao {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 24px;
+    padding: 40px;
+    background: var(--bg_cabecalho);
+    color: var(--texto_cabecalho);
+
+}
+
+/* .cabecalho p {
     max-width: 650px;
     color: var(--texto-secundario);
     font-size: 1.1rem;
-}
+} */
 
 /* ==========================
    LAYOUT PRINCIPAL
