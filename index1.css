@@ -157,7 +157,7 @@ body {
    PAINEL FIXO — LADO DIREITO
    ========================== */
     
-.painel-visualizacao {
+/* .painel-visualizacao {
     position: sticky;
     top: max(20px, calc((120vh - var(--altura-painel)) / 2));
 
@@ -178,6 +178,46 @@ body {
 
     box-shadow: 0 10px 40px rgba(30, 50, 80, 0.06);
     overflow: auto;
+} */
+
+.painel-visualizacao {
+    position: sticky;
+    top: 20px;
+
+    width: 100%;
+    min-width: 0;
+    height: fit-content;
+
+    margin: 24px 0;
+    padding: 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--bg_painel);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 40px rgba(30, 50, 80, 0.06);
+
+    overflow: visible;
+}
+
+/* Contêineres dos gráficos */
+.painel-visualizacao .grafico {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Elementos internos do gráfico */
+.painel-visualizacao svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
 }
 
 /* Cabeçalho do painel */

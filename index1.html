@@ -47,7 +47,7 @@
         <main class="narrativa">
 
             <section class="capitulo ativo"
-                     data-chart="brasilGeral_lineView">
+                     data-chart="brasilGeral_lineView1">
 
                 <span class="numero">01 — EVASÃO</span>
 
@@ -103,7 +103,7 @@
             <div class="graficos">
 
                 <div class="grafico ativo"
-                     id="brasilGeral_lineView">
+                     id="brasilGeral_lineView1">
                     Carregando gráfico de evasão...
                 </div>
 
@@ -131,9 +131,9 @@
 
         // Carrega os gráficos do Observable
         new Runtime().module(define, name => {
-            if (name === "brasilGeral_lineView") {
+            if (name === "brasilGeral_lineView1") {
                 return new Inspector(
-                    document.querySelector("#brasilGeral_lineView")
+                    document.querySelector("#brasilGeral_lineView1")
                 );
             }
 
