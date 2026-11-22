@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Vega-Lite API</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite-api@5"></script>
+</head>
+
+<body>
+  <h1>Teste Vega-Lite API</h1>
+  <div id="view"></div>
+
+  <script>
+    const options = {
+      config: {},
+      view: {
+        renderer: "svg"
+      }
+    };
+
+    vl.register(vega, vegaLite, options);
+
+    vl.markBar()
+      .data([
+        { a: "A", b: 28 },
+        { a: "B", b: 55 },
+        { a: "C", b: 43 },
+        { a: "D", b: 91 },
+        { a: "E", b: 81 }
+      ])
+      .encode(
+        vl.x().fieldQ("b"),
+        vl.y().fieldN("a")
+      )
+      .render()
+      .then(chart => {
+        document.getElementById("view").appendChild(chart);
+      })
+      .catch(console.error);
+  </script>
+</body>
+</html>

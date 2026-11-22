@@ -1,168 +1,195 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index.css">
-    <title>Uma história contada por dados</title>
+    <title>Trajetórias da Educação Superior Brasileira</title>
+    <link rel="stylesheet" href="index1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Xmind:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+
 </head>
 
 <body>
 
-    <header class="intro">
-        <h1>Uma história escondida nos dados</h1>
-        <p>
-            Os números revelam padrões que nem sempre percebemos.
-            Role a página e descubra o que eles têm a contar.
-        </p>
-        <div class="scroll-hint">
-            ↓ Continue rolando para explorar
-        </div>
+    <header class="cabecalho">
+        <span class="etiqueta">STORYTELLING DE DADOS</span>
+        <h1>Trajetórias da educação superior no Brasil</h1>
+        <p id="subcabecalho">Uma análise dos indicadores da educação superior ao longo dos anos.</p>
     </header>
-
-    <main class="story">
-
-       <div class="chapters">
-            <section class="chapter active"
-                data-chart="brasilEvasao_lineView"
-                data-title="O ponto de partida"
-                data-description="Descrição do primeiro gráfico.">
-                <span class="number">CAPÍTULO 01</span>
-                <h2>Tudo começa com uma pergunta.</h2>
-                <p>
-                    Antes de interpretar os números, precisamos entender
-                    o contexto. O que os dados revelam sobre a realidade
-                    que estamos investigando?
-                </p>
-            </section>
-
-            <section class="chapter"
-                data-chart="grafico2"
-                data-title="Uma mudança no cenário"
-                data-description="Descrição do segundo gráfico.">
-                <span class="number">CAPÍTULO 02</span>
-                <h2>Então, algo começa a mudar.</h2>
-                <p>
-                    Ao longo do tempo, os indicadores podem apresentar
-                    mudanças importantes. Comparar períodos ajuda a
-                    identificar tendências.
-                </p>
-            </section>
-
-            <section class="chapter"
-                data-chart="grafico3"
-                data-title="Uma nova perspectiva"
-                data-description="Descrição do terceiro gráfico.">
-                <span class="number">CAPÍTULO 03</span>
-                <h2>Mas a história não termina aqui.</h2>
-                <p>
-                    Uma análise mais profunda pode revelar diferenças
-                    entre regiões, grupos ou períodos.
-                </p>
-            </section>
+    <div>
+        <div class="explicacao">
+            <body>
+                <p>Ingressar na universidade é o início de uma trajetória.<br>
+                Mas o que acontece depois que um estudante conquista sua vaga? <br>
+                Quantos permanecem, quantos abandonam o curso e quantos conseguem concluir a graduação?</p>
+            </body>
+            
         </div>
 
-        <aside class="visual">
-            <div class="visual-card">
-                <h3 id="visual-title">O ponto de partida</h3>
-                <div id="grafico-evasao">
-                    <div class="observable-chart active"
-                        data-cell="brasilEvasao_lineView">
-                    </div>
-                    <div class="observable-chart"
-                        data-cell="grafico2">
-                    </div>
-                    <div class="observable-chart"
-                        data-cell="grafico3">
-                    </div>
-                </div>
-                <p class="caption" id="visual-description">
-                    Descrição do primeiro gráfico.
+        <div class="explicacao">
+            <body>
+                <p>
+                    Em 2024, o Brasil ultrapassou a marca de 10,2 milhões de matrículas <br>
+                    em cursos de graduação, segundo o Censo da Educação Superior do INEP
                 </p>
+            </body>
+            
+        </div>
+
+    </div>
+
+    <div class="story-layout">
+
+        <!-- LADO ESQUERDO: capítulos que rolam -->
+        <main class="narrativa">
+
+            <section class="capitulo ativo"
+                     data-chart="brasilTudo_lineview">
+
+                <span class="numero">01 — EVASÃO</span>
+
+                <h2>Por que os estudantes deixam a universidade?</h2>
+
+                <p>
+                    A evasão é um dos desafios enfrentados pelas instituições
+                    de educação superior. Acompanhar sua evolução ao longo
+                    do tempo ajuda a compreender as mudanças no percurso
+                    acadêmico dos estudantes.
+                </p>
+
+                <p>
+                    Observe o gráfico ao lado e analise como o indicador
+                    se comportou nos diferentes anos.
+                </p>
+
+            </section>
+
+            <section class="capitulo"
+                     data-chart="idxAnoFluxo">
+
+                <span class="numero">02 — CONCLUSÃO</span>
+
+                <h2>Quantos estudantes conseguem concluir seus cursos?</h2>
+
+                <p>
+                    A conclusão representa outra dimensão importante
+                    da trajetória acadêmica. Observar sua evolução
+                    permite investigar mudanças nos resultados da
+                    educação superior brasileira.
+                </p>
+
+                <p>
+                    Ao avançar para este capítulo, o gráfico à direita
+                    será atualizado para mostrar o indicador de conclusão.
+                </p>
+
+            </section>
+
+            <!-- Você pode adicionar outros capítulos aqui -->
+
+        </main>
+
+        <!-- LADO DIREITO: painel fixo de visualização -->
+        <aside class="painel-visualizacao">
+
+            <div class="painel-cabecalho">
+                <span>VISUALIZAÇÃO</span>
+                <span class="indicador">● Dados interativos</span>
             </div>
+
+            <div class="graficos">
+
+                <div class="grafico ativo"
+                     id="observablehq-brasilTudo_lineview-f931680d">
+                    Carregando gráfico de evasão...
+                </div>
+
+                <div>
+                    <div class="grafico"
+                         id="observablehq-viewof-idxAnoFluxo-ae70dab6">
+                        Carregando gráfico de conclusão...
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="legenda-painel">
+                Continue rolando para explorar os indicadores.
+            </p>
+
         </aside>
-    </main>
 
-    <footer>
-        <h2>O que os dados nos ensinam?</h2>
-
-        <p>
-            Toda boa visualização começa com uma pergunta
-            e termina com uma nova perspectiva.
-        </p>
-    </footer>
+    </div>
 
     <script type="module">
         import { Runtime, Inspector } from
             "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
 
-        import define from
-            "https://api.observablehq.com/@bruna-gomes-carneiro/graficos-indicadores-educacao-superior-brasileira.js?v=4";
+        import define from 
+            "https://api.observablehq.com/d/1fa62b19422a6f0a.js?v=4";
 
-        // Capítulos da história
-        const chapters = document.querySelectorAll(".chapter");
-
-        // Elementos que exibem o título e a descrição
-        const visualTitle = document.getElementById("visual-title");
-        const visualDescription =
-            document.getElementById("visual-description");
-
-        // Espaços reservados para os gráficos
-        const chartContainers = {};
-
-        document.querySelectorAll(".observable-chart").forEach(container => {
-            chartContainers[container.dataset.cell] = container;
-        });
-
-        // Integração com o Observable
-        const runtime = new Runtime();
-
-        runtime.module(define, name => {
-            if (chartContainers[name]) {
-                return new Inspector(chartContainers[name]);
+        console.log("Módulo Observable:", define);
+        console.log("Tipo do módulo:", typeof define);
+        
+            // Carrega os gráficos do Observable
+        new Runtime().module(define, name => {
+            if (name === "brasilTudo_lineview") {
+                return new Inspector(
+                    document.querySelector("#observablehq-brasilTudo_lineview-f931680d")
+                );
             }
+
+             if (name === "viewof idxAnoFluxo") return new Inspector(document.querySelector("#observablehq-viewof-idxAnoFluxo-ae70dab6"));
+                return ["mapa_evasao_slider"].includes(name);
+
+           
         });
 
-        // Atualização dos gráficos durante a rolagem
-        function activateChapter(chapter) {
-            // Atualiza o capítulo ativo
-            chapters.forEach(item => {
-                item.classList.toggle("active", item === chapter);
-            });
+        // Identifica o capítulo que está em destaque na tela
+        const capitulos = document.querySelectorAll(".capitulo");
+        const graficos = document.querySelectorAll(".grafico");
 
-            // Atualiza título e descrição
-            visualTitle.textContent = chapter.dataset.title;
-            visualDescription.textContent = chapter.dataset.description;
+        const observador = new IntersectionObserver(
+            (entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        const graficoAtual =
+                            entrada.target.dataset.chart;
 
-            // Mostra o gráfico associado ao capítulo
-            const selectedChart = chapter.dataset.chart;
+                        // Destaca o capítulo atual
+                        capitulos.forEach((capitulo) => {
+                            capitulo.classList.toggle(
+                                "ativo",
+                                capitulo === entrada.target
+                            );
+                        });
 
-            Object.entries(chartContainers).forEach(([name, container]) => {
-                container.classList.toggle("active", name === selectedChart);
-            });
-        }
-
-        const observer = new IntersectionObserver(entries => {
-            // Considera primeiro o capítulo mais visível
-            const visibleChapters = entries
-                .filter(entry => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-            if (visibleChapters.length > 0) {
-                activateChapter(visibleChapters[0].target);
+                        // Exibe somente o gráfico correspondente
+                        graficos.forEach((grafico) => {
+                            grafico.classList.toggle(
+                                "ativo",
+                                grafico.id === graficoAtual
+                            );
+                        });
+                    }
+                });
+            },
+            {
+                // Considera o capítulo que cruza a região central da tela
+                rootMargin: "-35% 0px -35% 0px",
+                threshold: 0
             }
-        }, {
-            threshold: [0.25, 0.55, 0.75]
+        );
+
+        capitulos.forEach((capitulo) => {
+            observador.observe(capitulo);
         });
-
-        chapters.forEach(chapter => observer.observe(chapter));
-
-        // Inicializa com o primeiro capítulo
-        if (chapters.length > 0) {
-            activateChapter(chapters[0]);
-        }
-
-       
     </script>
 
 </body>
