@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trajetórias da Educação Superior Brasileira</title>
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index_copy.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -43,164 +43,142 @@
 
     </div>
 
-    <div class="story-layout">
+   <div class="story-layout">
 
-        <!-- LADO ESQUERDO: capítulos que rolam -->
-        <main class="narrativa">
+    <main class="narrativa">
 
-            <section class="capitulo ativo"
-                     data-chart="brasilTudo_lineview">
+        <!-- CAPÍTULO 01 -->
+        <section class="capitulo">
 
-                <span class="numero">01 — Panorama geral</span>
+            <div class="texto-capitulo">
+                <span class="numero">01 — PANORAMA GERAL</span>
 
                 <h2>Como o Brasil se comporta ao longo do tempo?</h2>
 
-                <p>
-                    balbalblaalablblal
-                </p>
+                <p>Balbalblaalablblal</p>
 
                 <p>
                     Observe o gráfico ao lado e analise como os indicadores
-                    se comportou nos diferentes anos a nível nacional.
+                    se comportaram nos diferentes anos a nível nacional.
                 </p>
-
-            </section>
-
-            <section class="capitulo"
-                     data-chart="evasao-container">
-
-                <span class="numero">02 — EVASÃO</span>
-
-                <h2>Como estão os estados em relação à Evasão?</h2>
-
-                <p>
-                    A evsão blablabalbla
-                </p>
-
-                <p>
-                    Ao avançar para este capítulo, o gráfico à direita
-                    será atualizado para mostrar o indicador de evasão.
-                </p>
-
-            </section>
-
-            <!-- Você pode adicionar outros capítulos aqui -->
-
-        </main>
-
-        <!-- LADO DIREITO: painel fixo de visualização -->
-        <aside class="painel-visualizacao">
-
-            <div class="painel-cabecalho">
-                <span>VISUALIZAÇÃO</span>
-                <span class="indicador">● Dados interativos</span>
             </div>
 
-            <div class="graficos">
-
-                <!-- Capítulo 01 -->
-                <div class="grafico ativo" id="brasilTudo_lineview">
+            <div class="visualizacao">
+                <div id="brasilTudo_lineview">
                     Carregando gráfico geral...
                 </div>
+            </div>
 
-                <!-- Capítulo 02 -->
-                <div class="grafico" id="evasao-container">
+        </section>
 
-                    <div id="idxAnoFluxo">
-                        Carregando slider...
-                    </div>
 
-                    <div id="mapa_evasao_slider">
-                        Carregando mapa...
-                    </div>
+        <!-- CAPÍTULO 02 -->
+        <section class="capitulo">
 
+            <div class="texto-capitulo">
+                <span class="numero">02 — EVASÃO</span>
+
+                <h2>Como estão os estados em relação à evasão?</h2>
+
+                <p>A evasão blablabalbla</p>
+
+                <p>
+                    Observe a distribuição do indicador entre os estados.
+                </p>
+            </div>
+
+            <div class="visualizacao">
+
+                <div id="idxAnoFluxo_evasao">
+                    Carregando slider...
+                </div>
+
+                <div id="mapa_evasao_slider">
+                    Carregando mapa...
                 </div>
 
             </div>
 
-            <p class="legenda-painel">
-                Continue rolando para explorar os indicadores.
-            </p>
+        </section>
 
-        </aside>
+        <!-- CAPÍTULO 03 -->
+        <section class="capitulo">
 
-    </div>
+            <div class="texto-capitulo">
+                <span class="numero">03 — CONCLUSÃO</span>
+
+                <h2>Como estão os estados em relação à conclusão?</h2>
+
+                <p>A conclusão blablabalbla</p>
+
+                <p>
+                    Observe a distribuição do indicador entre os estados.
+                </p>
+            </div>
+
+            <div class="visualizacao">
+
+                <div id="idxAnoFluxo_conclusao">
+                    Carregando slider...
+                </div>
+
+                <div id="mapa_conclusao_slider">
+                    Carregando mapa...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
 
     <script type="module">
-        import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+        
+        import {
+            Runtime,
+            Inspector
+        } from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
 
         import define from "https://api.observablehq.com/d/1fa62b19422a6f0a.js?v=4";
 
-        console.log("Módulo Observable:", define);
-        console.log("Tipo do módulo:", typeof define);
-        
-            // Carrega os gráficos do Observable
-        new Runtime().module(define, name => {
+        const runtime = new Runtime();
 
-            // Gráfico geral
+        runtime.module(define, name => {
+
             if (name === "brasilTudo_lineview") {
                 return new Inspector(
                     document.querySelector("#brasilTudo_lineview")
                 );
             }
 
-            // Slider temporal
-            if (name === "viewof idxAnoFluxo") {
+            if (name === "viewof idxAnoFluxo_evasao") {
                 return new Inspector(
-                    document.querySelector("#idxAnoFluxo")
+                    document.querySelector("#idxAnoFluxo_evasao")
                 );
             }
 
-            // Mapa de evasão
             if (name === "mapa_evasao_slider") {
                 return new Inspector(
                     document.querySelector("#mapa_evasao_slider")
                 );
             }
 
-            // Evita exibir outras células do notebook
-            return true;
-        });
-
-// Identifica o capítulo que está em destaque na tela
-const capitulos = document.querySelectorAll(".capitulo");
-const graficos = document.querySelectorAll(".grafico");
-
-const observador = new IntersectionObserver(
-    (entradas) => {
-
-        entradas.forEach((entrada) => {
-
-            if (!entrada.isIntersecting) return;
-
-            const graficoAtual = entrada.target.dataset.chart;
-
-            capitulos.forEach(capitulo => {
-                capitulo.classList.toggle(
-                    "ativo",
-                    capitulo === entrada.target
+            if (name === "viewof idxAnoFluxo_conclusao") {
+                return new Inspector(
+                    document.querySelector("#idxAnoFluxo_conclusao")
                 );
-            });
+            }
 
-            graficos.forEach(grafico => {
-                grafico.classList.toggle(
-                    "ativo",
-                    grafico.id === graficoAtual
+            if (name === "mapa_conclusao_slider") {
+                return new Inspector(
+                    document.querySelector("#mapa_conclusao_slider")
                 );
-            });
+            }
 
         });
 
-    },
-    {
-        rootMargin: "-35% 0px -35% 0px",
-        threshold: 0
-    }
-);
-
-capitulos.forEach(capitulo => {
-    observador.observe(capitulo);
-});
     </script>
 
 </body>
