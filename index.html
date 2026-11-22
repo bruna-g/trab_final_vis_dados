@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trajetórias da Educação Superior Brasileira</title>
-    <link rel="stylesheet" href="index1.css">
+    <link rel="stylesheet" href="index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -51,41 +51,35 @@
             <section class="capitulo ativo"
                      data-chart="brasilTudo_lineview">
 
-                <span class="numero">01 — EVASÃO</span>
+                <span class="numero">01 — Panorama geral</span>
 
-                <h2>Por que os estudantes deixam a universidade?</h2>
+                <h2>Como o Brasil se comporta ao longo do tempo?</h2>
 
                 <p>
-                    A evasão é um dos desafios enfrentados pelas instituições
-                    de educação superior. Acompanhar sua evolução ao longo
-                    do tempo ajuda a compreender as mudanças no percurso
-                    acadêmico dos estudantes.
+                    balbalblaalablblal
                 </p>
 
                 <p>
-                    Observe o gráfico ao lado e analise como o indicador
-                    se comportou nos diferentes anos.
+                    Observe o gráfico ao lado e analise como os indicadores
+                    se comportou nos diferentes anos a nível nacional.
                 </p>
 
             </section>
 
             <section class="capitulo"
-                     data-chart="idxAnoFluxo">
+                     data-chart="evasao-container">
 
-                <span class="numero">02 — CONCLUSÃO</span>
+                <span class="numero">02 — EVASÃO</span>
 
-                <h2>Quantos estudantes conseguem concluir seus cursos?</h2>
+                <h2>Como estão os estados em relação à Evasão?</h2>
 
                 <p>
-                    A conclusão representa outra dimensão importante
-                    da trajetória acadêmica. Observar sua evolução
-                    permite investigar mudanças nos resultados da
-                    educação superior brasileira.
+                    A evsão blablabalbla
                 </p>
 
                 <p>
                     Ao avançar para este capítulo, o gráfico à direita
-                    será atualizado para mostrar o indicador de conclusão.
+                    será atualizado para mostrar o indicador de evasão.
                 </p>
 
             </section>
@@ -104,15 +98,20 @@
 
             <div class="graficos">
 
-                <div class="grafico ativo"
-                     id="observablehq-brasilTudo_lineview-f931680d">
-                    Carregando gráfico de evasão...
+                <!-- Capítulo 01 -->
+                <div class="grafico ativo" id="brasilTudo_lineview">
+                    Carregando gráfico geral...
                 </div>
 
-                <div>
-                    <div class="grafico"
-                         id="observablehq-viewof-idxAnoFluxo-ae70dab6">
-                        Carregando gráfico de conclusão...
+                <!-- Capítulo 02 -->
+                <div class="grafico" id="evasao-container">
+
+                    <div id="idxAnoFluxo">
+                        Carregando slider...
+                    </div>
+
+                    <div id="mapa_evasao_slider">
+                        Carregando mapa...
                     </div>
 
                 </div>
@@ -128,68 +127,80 @@
     </div>
 
     <script type="module">
-        import { Runtime, Inspector } from
-            "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+        import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
 
-        import define from 
-            "https://api.observablehq.com/d/1fa62b19422a6f0a.js?v=4";
+        import define from "https://api.observablehq.com/d/1fa62b19422a6f0a.js?v=4";
 
         console.log("Módulo Observable:", define);
         console.log("Tipo do módulo:", typeof define);
         
             // Carrega os gráficos do Observable
         new Runtime().module(define, name => {
+
+            // Gráfico geral
             if (name === "brasilTudo_lineview") {
                 return new Inspector(
-                    document.querySelector("#observablehq-brasilTudo_lineview-f931680d")
+                    document.querySelector("#brasilTudo_lineview")
                 );
             }
 
-             if (name === "viewof idxAnoFluxo") return new Inspector(document.querySelector("#observablehq-viewof-idxAnoFluxo-ae70dab6"));
-                return ["mapa_evasao_slider"].includes(name);
-
-           
-        });
-
-        // Identifica o capítulo que está em destaque na tela
-        const capitulos = document.querySelectorAll(".capitulo");
-        const graficos = document.querySelectorAll(".grafico");
-
-        const observador = new IntersectionObserver(
-            (entradas) => {
-                entradas.forEach((entrada) => {
-                    if (entrada.isIntersecting) {
-                        const graficoAtual =
-                            entrada.target.dataset.chart;
-
-                        // Destaca o capítulo atual
-                        capitulos.forEach((capitulo) => {
-                            capitulo.classList.toggle(
-                                "ativo",
-                                capitulo === entrada.target
-                            );
-                        });
-
-                        // Exibe somente o gráfico correspondente
-                        graficos.forEach((grafico) => {
-                            grafico.classList.toggle(
-                                "ativo",
-                                grafico.id === graficoAtual
-                            );
-                        });
-                    }
-                });
-            },
-            {
-                // Considera o capítulo que cruza a região central da tela
-                rootMargin: "-35% 0px -35% 0px",
-                threshold: 0
+            // Slider temporal
+            if (name === "viewof idxAnoFluxo") {
+                return new Inspector(
+                    document.querySelector("#idxAnoFluxo")
+                );
             }
-        );
 
-        capitulos.forEach((capitulo) => {
-            observador.observe(capitulo);
+            // Mapa de evasão
+            if (name === "mapa_evasao_slider") {
+                return new Inspector(
+                    document.querySelector("#mapa_evasao_slider")
+                );
+            }
+
+            // Evita exibir outras células do notebook
+            return true;
         });
+
+// Identifica o capítulo que está em destaque na tela
+const capitulos = document.querySelectorAll(".capitulo");
+const graficos = document.querySelectorAll(".grafico");
+
+const observador = new IntersectionObserver(
+    (entradas) => {
+
+        entradas.forEach((entrada) => {
+
+            if (!entrada.isIntersecting) return;
+
+            const graficoAtual = entrada.target.dataset.chart;
+
+            capitulos.forEach(capitulo => {
+                capitulo.classList.toggle(
+                    "ativo",
+                    capitulo === entrada.target
+                );
+            });
+
+            graficos.forEach(grafico => {
+                grafico.classList.toggle(
+                    "ativo",
+                    grafico.id === graficoAtual
+                );
+            });
+
+        });
+
+    },
+    {
+        rootMargin: "-35% 0px -35% 0px",
+        threshold: 0
+    }
+);
+
+capitulos.forEach(capitulo => {
+    observador.observe(capitulo);
+});
     </script>
 
 </body>

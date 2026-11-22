@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trajetórias da Educação Superior Brasileira</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Xmind:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+
+</head>
+
+<body>
+
+    <div id="brasilTudo_lineview"></div>
+
+    <div class="grafico" id="evasao-container">
+
+        <div id="idxAnoFluxo">
+            Carregando slider...
+        </div>
+
+        <div id="mapa_evasao_slider">
+            Carregando mapa...
+        </div>
+
+    </div>
+
+
+
+
+    <script type="module">
+        import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+        import define from "https://api.observablehq.com/d/1fa62b19422a6f0a.js?v=4";
+        
+        new Runtime().module(define, name => {
+        if (name === "brasilTudo_lineview") return new Inspector(document.querySelector("#brasilTudo_lineview"));
+        });
+
+        new Runtime().module(define, name => {
+        if (name === "viewof idxAnoFluxo") return new Inspector(document.querySelector("#idxAnoFluxo"));
+        if (name === "mapa_evasao_slider") return new Inspector(document.querySelector("#mapa_evasao_slider"));
+        
+        return ["mapa_evasao_slider","mapa_conclusao_slider","mapa_retencao_slider","mapa_permanencia_slider"].includes(name);
+        });
+
+        
+    </script>
+
+
+  
+</body>
+
+</html>

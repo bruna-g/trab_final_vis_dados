@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trajetórias da Educação Superior Brasileira</title>
+    <link rel="stylesheet" href="index_copy.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Xmind:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <span class="etiqueta">STORYTELLING DE DADOS</span>
+        <h1>Trajetórias da educação superior no Brasil</h1>
+        <p id="subcabecalho">Uma análise dos indicadores da educação superior ao longo dos anos.</p>
+    </header>
+    <div>
+        <div class="explicacao">
+            <body>
+                <p>Ingressar na universidade é o início de uma trajetória.<br>
+                Mas o que acontece depois que um estudante conquista sua vaga? <br>
+                Quantos permanecem, quantos abandonam o curso e quantos conseguem concluir a graduação?</p>
+            </body>
+            
+        </div>
+
+        <div class="explicacao">
+            <body>
+                <p>
+                    Em 2024, o Brasil ultrapassou a marca de 10,2 milhões de matrículas <br>
+                    em cursos de graduação, segundo o Censo da Educação Superior do INEP
+                </p>
+            </body>
+            
+        </div>
+
+    </div>
+
+   <div class="story-layout">
+
+    <main class="narrativa">
+
+        <!-- CAPÍTULO 01 -->
+        <section class="capitulo">
+
+            <div class="texto-capitulo">
+                <span class="numero">01 — PANORAMA GERAL</span>
+
+                <h2>Como o Brasil se comporta ao longo do tempo?</h2>
+
+                <p>Balbalblaalablblal</p>
+
+                <p>
+                    Observe o gráfico ao lado e analise como os indicadores
+                    se comportaram nos diferentes anos a nível nacional.
+                </p>
+            </div>
+
+            <div class="visualizacao">
+                <div id="brasilTudo_lineview">
+                    Carregando gráfico geral...
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CAPÍTULO 02 -->
+        <section class="capitulo">
+
+            <div class="texto-capitulo">
+                <span class="numero">02 — EVASÃO</span>
+
+                <h2>Como estão os estados em relação à evasão?</h2>
+
+                <p>A evasão blablabalbla</p>
+
+                <p>
+                    Observe a distribuição do indicador entre os estados.
+                </p>
+            </div>
+
+            <div class="visualizacao">
+
+                <div id="idxAnoFluxo_evasao">
+                    Carregando slider...
+                </div>
+
+                <div id="mapa_evasao_slider">
+                    Carregando mapa...
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CAPÍTULO 03 -->
+        <section class="capitulo">
+
+            <div class="texto-capitulo">
+                <span class="numero">03 — CONCLUSÃO</span>
+
+                <h2>Como estão os estados em relação à conclusão?</h2>
+
+                <p>A conclusão blablabalbla</p>
+
+                <p>
+                    Observe a distribuição do indicador entre os estados.
+                </p>
+            </div>
+
+            <div class="visualizacao">
+
+                <div id="idxAnoFluxo_conclusao">
+                    Carregando slider...
+                </div>
+
+                <div id="mapa_conclusao_slider">
+                    Carregando mapa...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+    <script type="module">
+        
+        import {
+            Runtime,
+            Inspector
+        } from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+
+        import define from "https://api.observablehq.com/d/1fa62b19422a6f0a.js?v=4";
+
+        const runtime = new Runtime();
+
+        runtime.module(define, name => {
+
+            if (name === "brasilTudo_lineview") {
+                return new Inspector(
+                    document.querySelector("#brasilTudo_lineview")
+                );
+            }
+
+            if (name === "viewof idxAnoFluxo_evasao") {
+                return new Inspector(
+                    document.querySelector("#idxAnoFluxo_evasao")
+                );
+            }
+
+            if (name === "mapa_evasao_slider") {
+                return new Inspector(
+                    document.querySelector("#mapa_evasao_slider")
+                );
+            }
+
+            if (name === "viewof idxAnoFluxo_conclusao") {
+                return new Inspector(
+                    document.querySelector("#idxAnoFluxo_conclusao")
+                );
+            }
+
+            if (name === "mapa_conclusao_slider") {
+                return new Inspector(
+                    document.querySelector("#mapa_conclusao_slider")
+                );
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
