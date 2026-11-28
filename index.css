@@ -114,9 +114,8 @@ body {
 .capitulo-dashboard {
     width: 100%;
     display:flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
 }
 
 /* .capitulo-dashboard > div {
@@ -202,11 +201,68 @@ body {
     padding-right: 5px;
 }
 
-/* .graficos-lado-a-lado > div {
-    flex: 1 1 0;
-    min-width: 0;
-} */
+.capitulo-dashboard {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 4%;
+    box-sizing: border-box;
+}
 
+/* Indicador na primeira linha */
+#indicadorDash {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Área principal */
+#dashboard-graficos {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Coluna dos controles */
+#dashboard-controles {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Coluna dos gráficos */
+#dashboard-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Evita estouro dos gráficos */
+#dashboard-controles > div,
+#dashboard-conteudo > div {
+    min-width: 0;
+}
+
+/* Responsividade */
+@media (max-width: 800px) {
+
+    #dashboard-graficos {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboard-controles {
+        flex-direction: column;
+    }
+
+}
 /* #heatmapDash,
 #scatterDash {
     flex: 1 1 0;
