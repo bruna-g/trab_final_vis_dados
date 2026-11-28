@@ -110,15 +110,29 @@ body {
     padding: 70px 8%;
 }
 
+
+.capitulo-dashboard {
+    width: 100%;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* .capitulo-dashboard > div {
+    width: 80%;
+    min-width: 0;
+} */
+
 .texto-capitulo {
     max-width: 500px;
 }
 
-.capitulo:nth-child(even) {
+.capitulo-impar {
     background: #ffffff;
 }
 
-.capitulo:nth-child(odd) {
+.capitulo-par {
     background: var(--fundo);
 }
 
@@ -144,6 +158,17 @@ body {
     font-size: 1.05rem;
 }
 
+
+.intro{
+    width: 100%;
+    min-height: 80vh;
+    padding:40px;
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    text-align: center;
+}
+
 .visualizacao {
     width: 100%;
     min-width: 0;
@@ -164,9 +189,37 @@ body {
 }
 
 #idxAnoFluxo {
-    margin-bottom: 20px;
+    margin-bottom: 100px;
     width: auto;
 }
+
+.graficos-lado-a-lado {
+    display: flex;
+    width:100%;
+    gap: 16px;
+    align-items: flex-start;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+/* .graficos-lado-a-lado > div {
+    flex: 1 1 0;
+    min-width: 0;
+} */
+
+/* #heatmapDash,
+#scatterDash {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+} */
+
+/* #heatmapDash svg,
+#scatterDash svg,
+#heatmapDash canvas,
+#scatterDash canvas {
+    max-width: 100%;
+} */
 
 @media (max-width: 800px) {
     .capitulo {
