@@ -286,3 +286,58 @@ body {
         max-width: 100%;
     }
 }
+
+#scrollButton {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    z-index: 999;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+#scrollButton:hover {
+    transform: translateY(4px);
+}
+
+.arrow {
+    width: 12px;
+    height: 12px;
+
+    border-right: 3px solid #0066ff;
+    border-bottom: 3px solid #0066ff;
+
+    transform: rotate(45deg);
+    margin-top: -6px;
+
+    transition: border-color 0.3s ease
+                transform 0.3s ease;
+}
+
+/* Quando chegar na seção determinada */
+#scrollButton.active {
+    background-color: #0066ff;
+}
+
+#scrollButton.active .arrow {
+    border-color: white;
+}
+
+#scrollButton.last .arrow {
+    transform: rotate(225deg);
+    margin-top: 6px;
+}
