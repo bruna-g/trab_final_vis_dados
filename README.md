@@ -26,7 +26,3 @@ http://localhost:8000
 ### Este site foi criado a partir das visualizações presentes neste notebook Observable:
 https://old.observablehq.com/d/1fa62b19422a6f0a
 
-
-### 4. Encerrar o servidor
-
-Para finalizar a execução, volte ao terminal e pressione `Ctrl + C`.
